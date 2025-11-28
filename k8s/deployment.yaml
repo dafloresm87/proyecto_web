@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: proyecto-web-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: proyecto-web
+  template:
+    metadata:
+      labels:
+        app: proyecto-web
+    spec:
+      containers:
+      - name: proyecto-web
+        image: proyecto-web:v1
+        ports:
+        - containerPort: 80
